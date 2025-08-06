@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SORO's Help - Location génératrices & Services énergétiques</title>
+    <meta name="description" content="Location de génératrices, recharge batterie inverter, services énergétiques et sécurité incendie PROINA. Intervention rapide 24/7.">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#F97316', // Orange vif
+                        secondary: '#1E40AF', // Bleu profond
+                        dark: '#1F2937',
+                        light: '#F3F4F6',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1s ease-in-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'scale-in': 'scaleIn 0.6s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        scaleIn: {
+                            '0%': { transform: 'scale(0.95)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <style>
+        /* Styles personnalisés et animations */
+       
+        
+      
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+        
+        /* Accessibilité : focus visible */
+        *:focus {
+            outline: 2px solid #3B82F6;
+            outline-offset: 2px;
+        }
+        
+        /* Animation d'entrée des sections */
+        .section-hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .section-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-sans text-dark bg-light antialiased">
+    <!-- Header -->
+    <header class="fixed w-full bg-white shadow-md z-50">
+        <!-- Bandeau supérieur avec contacts -->
+        <div class="bg-primary text-white text-sm py-2 px-4">
+            <div class="container mx-auto flex justify-between items-center">
+                <div class="flex space-x-4">
+                    <a href="tel:+1234567890" class="hover:text-gray-200 transition">
+                        <i class="fas fa-phone-alt mr-1"></i> +509
+                    </a>
+                    <a href="https://wa.me/1234567890" class="hover:text-gray-200 transition">
+                        <i class="fab fa-whatsapp mr-1"></i> WhatsApp
+                    </a>
+                </div>
+                <div class="flex space-x-3">
+                    <a href="#" class="hover:text-gray-200 transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-gray-200 transition"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation principale -->
+        <nav class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#accueil" class="text-2xl font-heading font-bold text-secondary">
+                <span class="text-primary">SORO's</span> Help
+            </a>
+            
+            <!-- Menu mobile -->
+            <button id="mobile-menu-button" class="md:hidden text-dark focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+            
+            <!-- Menu desktop -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#accueil" class="font-medium hover:text-primary transition">Accueil</a>
+                <a href="#services" class="font-medium hover:text-primary transition">Services</a>
+                <a href="#apropos" class="font-medium hover:text-primary transition">À propos</a>
+                <a href="#temoignages" class="font-medium hover:text-primary transition">témoignages</a>
+                <a href="#contact" class="font-medium hover:text-primary transition">Contact</a>
+                <a href="#contact" class="bg-primary text-white px-4 py-2 rounded-md font-medium hover:bg-orange-600 transition">
+                    <i class="fas fa-calendar-check mr-2"></i>Réserver
+                </a>
+            </div>
+        </nav>
+        
+        <!-- Menu mobile déroulant -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white py-2 px-4 shadow-lg">
+            <a href="#accueil" class="block py-2 hover:text-primary transition">Accueil</a>
+            <a href="#services" class="block py-2 hover:text-primary transition">Services</a>
+            <a href="#apropos" class="block py-2 hover:text-primary transition">À propos</a>
+            <a href="#temoignages" class="block py-2 hover:text-primary transition">témoignages</a>
+            <a href="#contact" class="block py-2 hover:text-primary transition">Contact</a>
+            <a href="#contact" class="block bg-primary text-white px-4 py-2 rounded-md font-medium my-2 text-center hover:bg-orange-600 transition">
+                <i class="fas fa-calendar-check mr-2"></i>Réserver
+            </a>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main>
+        <!-- Section Hero -->
+        <section class="hero-clip bg-secondary text-white pt-24 pb-16 md:pt-32 md:pb-24 relative overflow-hidden">
+            <section id="accueil" class="py-16 bg-white"></section>
+            <div class="absolute inset-0 bg-black/50 z-0"></div>
+            <div class="container mx-auto px-4 relative z-10 flex flex-col items-center text-center section-hidden">
+                <h1 class="text-4xl md:text-6xl font-heading font-bold mb-4 animate-fade-in">
+                    <span class="text-primary">Baw bon servis</span> se priyorite nou
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 max-w-3xl animate-slide-up">
+                    Location génératrices | Recharge batterie | Service à domicile
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 animate-scale-in">
+                    <a href="#contact" class="bg-primary hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-md transition duration-300 transform hover:scale-105">
+                        Réserver un service
+                    </a>
+                    <a href="#services" class="bg-white hover:bg-gray-100 text-secondary font-bold py-3 px-8 rounded-md transition duration-300 transform hover:scale-105">
+                        Nos services
+                    </a>
+                </div>
+                
+                <!-- Indicateur de défilement -->
+                <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 scroll-indicator">
+                    <a href="#services" class="text-white text-2xl animate-bounce">
+                        <i class="fas fa-chevron-down"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Chat flottant -->
+            <a href="https://wa.me/1234567890" class="fixed right-6 bottom-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg z-50 hover:bg-green-600 transition transform hover:scale-110">
+                <i class="fab fa-whatsapp text-2xl"></i>
+            </a>
+        </section>
+
+        <!-- Section Services -->
+        <section id="services" class="py-16 bg-white section-hidden">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Nos services rapides et fiables</h2>
+                    <div class="w-20 h-1 bg-primary mx-auto"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Service 1 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300 service-card">
+                        <div class="h-48 bg-gray-200 flex items-center justify-center">
+                            <i class="fas fa-bolt text-6xl text-primary"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-heading font-bold mb-3">Location de génératrices</h3>
+                            <p class="text-gray-600 mb-4">
+                                Des génératrices puissantes et bien entretenues pour répondre à tous vos besoins énergétiques, disponibles en location courte ou longue durée.
+                            </p>
+                            <a href="#" class="text-primary font-medium hover:text-orange-600 transition flex items-center">
+                                En savoir plus <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 2 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300 service-card">
+                        <div class="h-48 bg-gray-200 flex items-center justify-center">
+                            <i class="fas fa-car-battery text-6xl text-primary"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-heading font-bold mb-3">Recharge batterie inverter</h3>
+                            <p class="text-gray-600 mb-4">
+                                Service à domicile pour recharger vos batteries inverter. Intervention rapide par nos techniciens qualifiés, disponible 24h/24.
+                            </p>
+                            <a href="#" class="text-primary font-medium hover:text-orange-600 transition flex items-center">
+                                En savoir plus <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 3 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300 service-card">
+                        <div class="h-48 bg-gray-200 flex items-center justify-center">
+                            <i class="fas fa-tools text-6xl text-primary"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-heading font-bold mb-3">Dépannage / intervention rapide</h3>
+                            <p class="text-gray-600 mb-4">
+                                Problème électrique ou panne de génératrice ? Nos techniciens interviennent rapidement pour un dépannage efficace et durable.
+                            </p>
+                            <a href="#" class="text-primary font-medium hover:text-orange-600 transition flex items-center">
+                                En savoir plus <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bloc coordonnées -->
+        <section class="bg-primary text-white py-8 section-hidden">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="flex items-center justify-center">
+                        <i class="fas fa-map-marker-alt text-2xl mr-4"></i>
+                        <div>
+                            <h4 class="font-bold">Adresse</h4>
+                            <p>123 Rue des Services, Abidjan</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center">
+                        <i class="fas fa-phone-alt text-2xl mr-4"></i>
+                        <div>
+                            <h4 class="font-bold">Téléphone</h4>
+                            <a href="tel:+1234567890" class="hover:underline">+123 456 7890</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center">
+                        <i class="fab fa-whatsapp text-2xl mr-4"></i>
+                        <div>
+                            <h4 class="font-bold">WhatsApp</h4>
+                            <a href="https://wa.me/1234567890" class="hover:underline">Envoyer un message</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section À propos -->
+        <section class="py-16 bg-gray-50 section-hidden">
+           <section id="apropos" class="py-16 bg-white"></section> 
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                        <img src="https://via.placeholder.com/600x400" alt="" class="rounded-lg shadow-lg w-full">
+                    </div>
+                    <div class="md:w-1/2">
+                        <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">Qui sommes-nous ?</h2>
+                        <p class="text-gray-600 mb-6">
+                            SORO's Help est une entreprise locale spécialisée dans les solutions énergétiques et la sécurité incendie. Fondée en 2010, notre mission est de fournir des services rapides, fiables et adaptés à vos besoins.
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span>Entreprise locale de confiance</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span>Services rapides et adaptés</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span>Disponibles 24/7</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span>Techniciens qualifiés et certifiés</span>
+                            </li>
+                        </ul>
+                        <a href="apropos" class="hidden bg-secondary hover:bg-blue-800 text-white font-bold py-3 px-8 rounded-md transition duration-300 inline-block">
+                            Découvrir l'équipe
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section PROINA -->
+        <section class="py-16 bg-white section-hidden">
+            <section id="" class="py-16 bg-white"></section>
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-8 md:mb-0 md:order-2 md:pl-8">
+                        <img src="https://via.placeholder.com/600x400" alt="" class="rounded-lg shadow-lg w-full">
+                    </div>
+                    <div class="md:w-1/2 md:order-1">
+                        <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">PROINA – Votre sécurité incendie assurée</h2>
+                        <p class="text-gray-600 mb-6">
+                            En partenariat avec PROINA, nous offrons des solutions complètes de sécurité incendie pour les entreprises et particuliers.
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start">
+                                <i class="fas fa-shield-alt text-primary mt-1 mr-3"></i>
+                                <span>Formation incendie certifiée</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-fire-extinguisher text-primary mt-1 mr-3"></i>
+                                <span>Inspection et maintenance d'extincteurs</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-truck text-primary mt-1 mr-3"></i>
+                                <span>Vente & réparation d'extincteurs</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-clipboard-check text-primary mt-1 mr-3"></i>
+                                <span>Audits de sécurité incendie</span>
+                            </li>
+                        </ul>
+                        <a href="#proina" class="bg-primary hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-md transition duration-300 inline-block">
+                            Voir nos solutions incendie
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Avis clients -->
+        <section class="py-16 bg-gray-50 section-hidden">
+           <section id="temoignages" class="py-16 bg-white"></section> 
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Ils nous font confiance</h2>
+                    <div class="w-20 h-1 bg-primary mx-auto"></div>
+                </div>
+                
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-white p-8 rounded-lg shadow-md mb-8">
+                        <div class="flex items-center mb-4">
+                           
+                            <div>
+                                <h4 class="font-bold">Jean K.</h4>
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic">
+                            "Intervention rapide et professionnelle. Le technicien a résolu mon problème de batterie inverter en moins d'une heure. Je recommande vivement SORO's Help pour leur sérieux et leur efficacité."
+                        </p>
+                    </div>
+                    
+                    <div class="flex justify-center space-x-4">
+                        <button class="w-3 h-3 rounded-full bg-primary"></button>
+                        <button class="w-3 h-3 rounded-full bg-gray-300"></button>
+                        <button class="w-3 h-3 rounded-full bg-gray-300"></button>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-8">
+                    <a href="#" class="text-primary font-medium hover:text-orange-600 transition mr-6">
+                        Voir plus d'avis
+                    </a>
+                    <a href="#" class="bg-primary hover:bg-orange-600 text-white font-bold py-2 px-6 rounded-md transition duration-300 inline-block">
+                        Laisser un avis
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Final -->
+        <section class="py-16 bg-gradient-to-r from-primary to-secondary text-white text-center section-hidden">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">Prêt à sécuriser votre énergie ?</h2>
+                <p class="text-xl mb-8 max-w-2xl mx-auto">
+                    Que ce soit pour une location, un dépannage ou un conseil en sécurité, notre équipe est à votre disposition.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#reservation" class="hidden bg-white hover:bg-gray-100 text-secondary font-bold py-3 px-8 rounded-md transition duration-300 transform hover:scale-105">
+                        Réserver maintenant
+                    </a>
+                    <a href="#contact" class="bg-transparent hover:bg-white/10 border-2 border-white text-white font-bold py-3 px-8 rounded-md transition duration-300 transform hover:scale-105">
+                        Nous contacter
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+     <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Contactez-nous</h2>
+            
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="lg:w-1/2">
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-gray-700 font-medium mb-2">Nom complet</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        
+                      
+                        
+                        <div>
+                            <label for="message" class="block text-gray-700 font-medium mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-primary hover:bg-secondary text-white font-bold py-3 px-6 rounded-lg transition">
+                            Envoyer le message
+                        </button>
+                    </form>
+                </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <!-- Colonne 1 - Menu rapide -->
+                <div>
+                    <h3 class="text-xl font-heading font-bold mb-4">Menu rapide</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-primary transition">Accueil</a></li>
+                        <li><a href="about.html" class="hover:text-primary transition">À propos</a></li>
+                        <li><a href="services.html" class="hover:text-primary transition">Services</a></li>
+                        <li><a href="shop.html" class="hover:text-primary transition">Boutique</a></li>
+                        <li><a href="contact.html" class="hover:text-primary transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Colonne 2 - Contact -->
+                <div>
+                    <h3 class="text-xl font-heading font-bold mb-4">Contact</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-primary"></i>
+                            <span>123 Rue des Services, Abidjan</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone-alt mt-1 mr-3 text-primary"></i>
+                            <a href="tel:+1234567890" class="hover:underline">+123 456 7890</a>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-3 text-primary"></i>
+                            <a href="mailto:contact@soroshelp.com" class="hover:underline">contact@soroshelp.com</a>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fab fa-whatsapp mt-1 mr-3 text-primary"></i>
+                            <a href="https://wa.me/1234567890" class="hover:underline">Chat WhatsApp</a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Colonne 3 - Réseaux sociaux -->
+                <div>
+                    <h3 class="text-xl font-heading font-bold mb-4">Réseaux sociaux</h3>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-primary flex items-center justify-center transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-primary flex items-center justify-center transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-primary flex items-center justify-center transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                    
+                    <h4 class="font-bold mb-2">Newsletter</h4>
+                    <form class="flex">
+                        <input type="email" placeholder="Votre email" class="px-4 py-2 rounded-l-md text-dark flex-grow focus:outline-none">
+                        <button type="submit" class="bg-primary hover:bg-orange-600 px-4 py-2 rounded-r-md transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <a href="index.html" class="text-2xl font-heading font-bold">
+                        <span class="text-primary">SORO's</span> <span class="text-white">Help</span>
+                    </a>
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="italic mb-2">"Baw bon servis se priyorite nou"</p>
+                    <p class="text-sm text-gray-400">
+                        &copy; 2023 SORO's Help. Tous droits réservés. | 
+                        <a href="#" class="hover:text-primary transition">Mentions légales</a> | 
+                        <a href="#" class="hover:text-primary transition">Politique de confidentialité</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts JavaScript -->
+    <script>
+        // Menu mobile
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Animation au défilement
+        const observerOptions = {
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('section-visible');
+                    observer.unobserve(entry.target);
+                    
+                    // Animation avec Anime.js
+                    if (entry.target.classList.contains('hero-clip')) {
+                        anime({
+                            targets: '.hero-clip',
+                            clipPath: ['polygon(0 0, 100% 0, 100% 85%, 0 100%)', 'polygon(0 0, 100% 0, 100% 100%, 0 100%)'],
+                            easing: 'easeOutQuad',
+                            duration: 1000
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.section-hidden').forEach(section => {
+            observer.observe(section);
+        });
+        
+        // Animation des cartes de service au survol
+        const serviceCards = document.querySelectorAll('.service-card');
+        serviceCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                anime({
+                    targets: card,
+                    scale: 1.02,
+                    duration: 300,
+                    easing: 'easeOutQuad'
+                });
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                anime({
+                    targets: card,
+                    scale: 1,
+                    duration: 300,
+                    easing: 'easeOutQuad'
+                });
+            });
+        });
+        
+        // Animation du CTA
+        const ctaButtons = document.querySelectorAll('a[href="#reservation"]');
+        ctaButtons.forEach(button => {
+            button.addEventListener('mouseenter', () => {
+                anime({
+                    targets: button,
+                    scale: 1.05,
+                    duration: 200,
+                    easing: 'easeOutQuad'
+                });
+            });
+            
+            button.addEventListener('mouseleave', () => {
+                anime({
+                    targets: button,
+                    scale: 1,
+                    duration: 200,
+                    easing: 'easeOutQuad'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
